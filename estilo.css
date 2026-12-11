@@ -1,0 +1,4 @@
+body { margin: 0; background: #e9e2dc; }
+.hoja { position: relative; width: min(100vw, 56.25vh); margin: auto; }
+.hoja img { width: 100%; display: block; }
+.zona { position: absolute; -webkit-tap-highlight-color: rgba(255,255,255,.3); }

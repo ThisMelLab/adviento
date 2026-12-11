@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13 pequeños regalos</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="hoja" id="hoja">
+    <img src="portada.jpg" alt="Calendario de adviento: 13 pequeños regalos">
+  </div>
+
+  <script src="zonas.js"></script>
+  <script>
+    const CAJAS = {
+       1: [126,  435, 552, 228],  2: [683,  437, 266, 456],
+       3: [128,  674, 261, 220],  4: [402,  674, 269, 220],
+       5: [128,  908, 401, 223],  6: [541,  908, 408, 223],
+       7: [128, 1144, 261, 222],  8: [402, 1144, 269, 222],  9: [685, 1144, 263, 222],
+      10: [128, 1382, 195, 225], 11: [336, 1382, 196, 225],
+      12: [545, 1382, 192, 225], 13: [749, 1382, 199, 225]
+    };
+    for (const n in CAJAS) zona(CAJAS[n], 'dia.html?d=' + n, 'Regalo ' + n);
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13 pequeños regalos</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="hoja" id="hoja">
+    <img id="imagen" alt="">
+  </div>
+
+  <script src="zonas.js"></script>
+  <script>
+    // ===== AQUÍ PEGAS LOS ENLACES (entre las comillas) =====
+    const ENLACES = {
+       2: "https://pin.it/7zDOLLykZ",
+       3: "https://open.spotify.com/playlist/4IoH9of9FOIMmRfMWaYnEI?si=Q2bFVSowTb6Wg4o1cDFDiA&utm_source=copy-link&pi=0dbAyfMOTV2lw",
+       4: "",
+       9: "",
+      10: "",
+      11: "",
+      12: ""
+    };
+
+    // Días con fecha de apertura (10 am, hora de Perú). El resto está siempre abierto.
+    const FECHAS = { 4: 15, 9: 20, 10: 21, 11: 22, 12: 23, 13: 24 };
+
+    // Dónde está el botón dibujado en cada imagen: [izquierda, arriba, ancho, alto]
+    const BOTON_NORMAL = [260, 1600, 560, 135];
+    const BOTONES = { 3: [278, 1610, 503, 132] };
+
+    const n = Number(new URLSearchParams(location.search).get('d'));
+    if (!Number.isInteger(n) || n < 1 || n > 13) location.replace('index.html');
+    else mostrar();
+
+    function mostrar() {
+      const imagen = document.getElementById('imagen');
+      imagen.alt = 'Regalo ' + n;
+      const abre = FECHAS[n] && new Date(`2026-12-${FECHAS[n]}T10:00:00-05:00`);
+      const cerrado = abre && new Date() < abre;
+
+      // Prueba 4.jpg, luego 4.png y, si no existe ninguna, la de espera
+      const opciones = cerrado ? [`espera-${n}.jpg`] : [`${n}.jpg`, `${n}.png`, `espera-${n}.jpg`];
+      let i = 0;
+      imagen.onerror = () => { if (++i < opciones.length) imagen.src = opciones[i]; };
+      imagen.onload = () => {
+        if (opciones[i].startsWith('espera')) {
+          zona([260, 1100, 560, 135], 'index.html', 'Ir a la portada');
+        } else {
+          // La estampilla vuelve a la portada
+          zona(n === 1 ? [765, 168, 177, 230] : [812, 101, 177, 230], 'index.html', 'Ir a la portada');
+          if (ENLACES[n]) zona(BOTONES[n] || BOTON_NORMAL, ENLACES[n], 'Abrir enlace', true);
+        }
+      };
+      imagen.src = opciones[0];
+    }
+  </script>
+</body>
+</html>
